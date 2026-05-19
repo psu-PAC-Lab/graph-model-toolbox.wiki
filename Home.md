@@ -9,8 +9,8 @@ A MATLAB framework for building, analyzing, and simulating physics-based dynamic
 | | |
 |--|--|
 | [Quick Start](Quick-Start) | Install, build your first model, run a simulation |
-| [Tutorial](Tutorial) | Walkthrough from the gmtTutorial live script |
 | [Core Concepts](Core-Concepts) | Graph model theory background |
+| [Tutorial](Tutorial) | Walkthrough from the gmtTutorial live script |
 | [Toolbox Classes](Toolbox-Classes) | Reference documentation on main toolbox classes |
 | [Model Interaction](Model-Interaction) | Analyzing and interacting with graph models |
 | [Component Library](Component-Library) | Prebuilt component models |
