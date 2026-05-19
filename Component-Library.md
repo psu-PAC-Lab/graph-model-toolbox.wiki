@@ -1,8 +1,8 @@
 # Component Library
 
-The gmt Toolbox ships with pre-built component models for common physical elements. Each component is a subclass of `gmt_Graph` and inherits all graph-model methods including `gmt_ReportFull`, `gmt_ControlModel`, `gmt_BuildSim`, and `gmt_PlotGraph`.
+GMT contains several pre-built component models for single phase thermal and electrical domains. Each component is a subclass of `gmt_Graph` and inherits all graph-model methods including `gmt_ReportFull`, `gmt_ControlModel`, `gmt_BuildSim`, and `gmt_PlotGraph`.
 
-Components can be used standalone or combined into system models via `gmt_Graph.gmt_Combine`.
+Components can be used standalone or combined into system models via `gmt_Graph.gmt_Combine`. Reference [Creating Systems](Creating-Systems) for more information. 
 
 ---
 
