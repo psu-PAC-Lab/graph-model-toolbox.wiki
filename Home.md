@@ -13,7 +13,7 @@ A MATLAB framework for building, analyzing, and simulating physics-based dynamic
 | [Core Concepts](Core-Concepts) | Graph model theory background |
 | [Toolbox Classes](Toolbox-Classes) | Reference documentation on main toolbox classes |
 | [Model Interaction](Model-Interaction) | Analyzing and interacting with graph models |
-| [Component Library](Component-Models) | Prebuilt component models |
+| [Component Library](Component-Library) | Prebuilt component models |
 | [Creating Systems](Creating-Systems) | Combine components into a system model |
 | [Simulating Systems](Simulating-Systems) | Set initial conditions, generating simulation files and running simulations |
 | [Creating Components](Creating-Components) | Build a reusable component class |
