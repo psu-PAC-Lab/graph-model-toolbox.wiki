@@ -1,52 +1,34 @@
-# Quick Start
-
 ## Installation
 
-Add the toolbox folder to your MATLAB path:
+1. Download the `gmt.mltbx` toolbox file.
+2. Double-click the file in MATLAB or run:
 
 ```matlab
-addpath('path/to/gmt-toolbox')
+matlab.addons.install('gmt.mltbx')
 ```
 
-## Build Your First Model
+The toolbox will be added to your MATLAB Add-Ons automatically. To verify installation, check **Home → Add-Ons → Manage Add-Ons**.
 
-A single hydraulic tank with a supply flow input and a passive drain.
+## Instantiating Component from Library 
+
+Instantiating a single phase thermal fluid tank object MainTank to the workspace
 
 ```matlab
-%% 1. Define vertices
-V1 = gmt_Vertex("Tank Pressure", "C*x_dot", "Units", "Pa");
-
-%% 2. Define edges
-E1 = gmt_Edge("Supply Flow",   "u",                "External", true);
-E2 = gmt_Edge("Drain Orifice", "Cd*A*sqrt(xh)");
-
-%% 3. Edge matrix: each row is [tail, head]. Index 0 = ground node.
-EM = [0, 1;   % supply → tank
-      1, 0];  % tank → drain
-
-%% 4. Define parameters and inputs
-params = [gmt_Parameter("Capacitance", "C",  1e-10, "Units", "m^3/Pa"), ...
-          gmt_Parameter("Cd",          "Cd", 0.62), ...
-          gmt_Parameter("Area",        "A",  1e-4,  "Units", "m^2")];
-
-inputs = gmt_Input("u", "Supply mass flow rate", "Units", "kg/s");
-
-%% 5. Build the graph model
-model = gmt_Graph("Tank", EM, [E1, E2], [V1], params, [inputs], []);
+MainTank = gmt_Tank("MainTank");
 ```
 
 ## Inspect
 
 ```matlab
-model.gmt_ReportFull        % print all tables
-gmt_Plotting(model)         % interactive graph plot
+MainTank.gmt_ReportFull        % print all reporting tables
+MainTank.gmt_PlotGraph         % interactive graph plot
 ```
 
 ## Simulate
 
 ```matlab
-model = model.gmt_InitCon([101325]);            % initial pressure (Pa)
-model = model.gmt_BuildSim("./generated/tank"); % write ODE files to disk
+MainTank = MainTank.gmt_InitCon([300,6000]);            % initial temperature (K), and tank mass (kg)
+MainTank = MainTank.gmt_BuildSim("./generated/tank");   % generate and save ODE files to file path specified 
 ```
 
 See [Simulating Systems](Simulating-Systems) for how to run the generated files, and [Core Concepts](Core-Concepts) for the theory behind the model structure.
