@@ -1,5 +1,3 @@
-# Simulating Systems
-
 ## Step 1 — Set Initial Conditions
 
 Use `gmt_ReportInitCon` to see the state variables in order, then assign a value for each:
