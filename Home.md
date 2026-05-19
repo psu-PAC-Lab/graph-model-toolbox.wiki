@@ -9,14 +9,15 @@ A MATLAB framework for building, analyzing, and simulating physics-based dynamic
 | | |
 |--|--|
 | [Quick Start](Quick-Start) | Install, build your first model, run a simulation |
-| [Core Concepts](Core-Concepts) | Graph model theory — vertices, edges, state equations |
-| [Toolbox Classes](Toolbox-Classes) | Reference index for all classes |
-| [Model Interaction](Model-Interaction) | Inspect, report, plot, and linearize a model |
-| [Component Library](Component-Models) | Pre-built components: Tank, HeatLoad, SplitJunction |
+| [Tutorial](Tutorial) | Walkthrough from the gmtTutorial live script |
+| [Core Concepts](Core-Concepts) | Graph model theory background |
+| [Toolbox Classes](Toolbox-Classes) | Reference documentation on main toolbox classes |
+| [Model Interaction](Model-Interaction) | Analyzing and interacting with graph models |
+| [Component Library](Component-Models) | Prebuilt component models |
 | [Creating Systems](Creating-Systems) | Combine components into a system model |
-| [Simulating Systems](Simulating-Systems) | Set initial conditions, generate and run simulations |
+| [Simulating Systems](Simulating-Systems) | Set initial conditions, generating simulation files and running simulations |
 | [Creating Components](Creating-Components) | Build a reusable component class |
-| [Tutorial](Tutorial) | End-to-end walkthrough from the gmtTutorial live script |
+
 
 ---
 
