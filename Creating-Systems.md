@@ -1,6 +1,4 @@
-# Creating Systems
-
-A system model is built by combining two or more component `gmt_Graph` models using `gmt_Graph.gmt_Combine`. Components connect at shared ports, and input dependencies between them are defined afterwards with `gmt_InputCommon`.
+A system model is created by combining two or more component `gmt_Graph` models using `gmt_Graph.gmt_Combine`. Components connect at shared ports, and input dependencies between them are defined afterwards with `gmt_InputCommon`.
 
 ## Step 1 — Define Components
 
