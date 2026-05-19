@@ -17,7 +17,7 @@ Reference index for all classes in the gmt Toolbox.
 
 Each enumeration is documented on the page of the class that uses it.
 
-| Enumeration | Values | Documented on |
+| Enumeration | Values | Reference |
 |-------------|--------|---------------|
 | `gmt_EdgeType` | `Internal`, `External`, `Unassigned` | [gmt_Edge](gmt_Edge) |
 | `gmt_VertexType` | `Internal`, `External`, `Unassigned` | [gmt_Vertex](gmt_Vertex) |
