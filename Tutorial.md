@@ -1,5 +1,3 @@
-# Tutorial
-
 This tutorial follows the `gmtTutorial.mlx` MATLAB Live Script included with the toolbox. It covers two workflows:
 
 1. [Single-component model](#part-1-single-component-model) — using a pre-built `gmt_Tank` component
