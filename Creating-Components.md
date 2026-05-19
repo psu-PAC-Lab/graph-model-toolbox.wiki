@@ -69,4 +69,4 @@ comp.gmt_PlotGraph()
 ```
 
 ## See Also
-[gmt_Vertex](gmt_Vertex) | [gmt_Edge](gmt_Edge) | [gmt_Parameter](gmt_Parameter) | [gmt_Port](gmt_Port) | [Component Library](Component-Models) | [Creating Systems](Creating-Systems)
+[gmt_Vertex](gmt_Vertex) | [gmt_Edge](gmt_Edge) | [gmt_Parameter](gmt_Parameter) | [gmt_Port](gmt_Port) | [Component Library](Component-Library) | [Creating Systems](Creating-Systems)
