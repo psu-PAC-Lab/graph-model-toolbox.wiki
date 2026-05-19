@@ -11,7 +11,7 @@ model = model.gmt_InitCon([101325, 293.15]);  % one value per state, in listed o
 Initial conditions can also be set at construction time:
 
 ```matlab
-model = gmt_Tank("MainTank", "InitCon", [300, 6000]);
+model = gmt_model("model", "InitCon", [101325, 293.15]);
 ```
 
 ## Step 2 — Generate Simulation Files
@@ -48,7 +48,7 @@ For stiff systems (common in thermal and hydraulic models), use `ode15s` or `ode
 Pass `"BuildSim"` directly to the constructor to generate files immediately:
 
 ```matlab
-model = gmt_Tank("MainTank", "InitCon", [300, 6000], "BuildSim", "./generated/tank");
+model = gmt_Model("model", "InitCon", [101325, 293.15]), "BuildSim", "./generated/my_model");
 ```
 
 ## See Also
