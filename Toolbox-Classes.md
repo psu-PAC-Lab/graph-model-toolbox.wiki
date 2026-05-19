@@ -1,5 +1,3 @@
-# Toolbox Classes
-
 Reference index for all classes in the gmt Toolbox.
 
 ## Core Classes
