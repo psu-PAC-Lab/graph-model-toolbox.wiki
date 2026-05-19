@@ -79,4 +79,4 @@ FuelSystem = FuelSystem.gmt_InitCon([300, 300, 300, 300, 6000, 300, 1500, 300]);
 See [gmt_Port](gmt_Port) for the full port reference and [Tutorial](Tutorial#part-2-multi-component-system-model) for the complete fuel system walkthrough.
 
 ## See Also
-[gmt_Graph](gmt_Graph) | [gmt_Port](gmt_Port) | [Component Library](Component-Models) | [Simulating Systems](Simulating-Systems)
+[gmt_Graph](gmt_Graph) | [gmt_Port](gmt_Port) | [Component Library](Component-Library) | [Simulating Systems](Simulating-Systems)
