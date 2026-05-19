@@ -1,5 +1,3 @@
-# Creating Components
-
 A component is a reusable `gmt_Graph` subclass that encapsulates a fixed physical model — its own vertices, edges, parameters, ports, and inputs — under a clean constructor interface. The built-in `gmt_Tank`, `gmt_HeatLoad`, and `gmt_SplitJunction` classes follow this pattern.
 
 ## Class Structure
