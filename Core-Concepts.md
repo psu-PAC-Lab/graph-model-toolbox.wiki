@@ -5,7 +5,7 @@
 The gmt Toolbox represents physical systems using **directed graphs**. A directed graph $G = (V, E)$ consists of:
 
 - A set of **vertices** $V$ — representing energy-storing elements
-- A set of **directed edges** $E$ — representing energy flows between them
+- A set of **directed edges** $E$ — representing power flows between them
 
 ---
 
@@ -68,7 +68,7 @@ E = gmt_Edge("Control Valve", "Kv*u*(xh - xt)", "External", true);
 | Type | Meaning |
 |------|---------|
 | `Internal` | Flow computed from vertex states (default) |
-| `External` | Flow driven by a user-supplied input `u` |
+| `External` | Flow driven by a user-supplied boundary condition |
 
 ---
 
