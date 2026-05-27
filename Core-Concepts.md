@@ -41,7 +41,7 @@ V = gmt_Vertex("Supply Pressure", "u", "External", true, "Units", "Pa");
 
 ## Edges
 
-An edge represents a flow between two vertices, described by a **flow equation** that may depend on head/tail vertex states, inputs, and parameters.
+An edge represents a power flow between two vertices, described by a **power flow equation** that may depend on head/tail vertex states, inputs, and parameters.
 
 ### Edge Directionality
 
@@ -49,7 +49,7 @@ An edge represents a flow between two vertices, described by a **flow equation**
 EdgeMatrix(i, :) = [tail_vertex_index, head_vertex_index]
 ```
 
-Flow is **positive** when entering the head vertex. Vertex index `0` is the conventional ground/reservoir node.
+Power flow is **positive** when entering the head vertex. Vertex index `0` is the conventional ground/reservoir node.
 
 ### Head and Tail Notation
 
@@ -67,8 +67,8 @@ E = gmt_Edge("Control Valve", "Kv*u*(xh - xt)", "External", true);
 
 | Type | Meaning |
 |------|---------|
-| `Internal` | Flow computed from vertex states (default) |
-| `External` | Flow driven by a user-supplied boundary condition |
+| `Internal` | Power flow computed from vertex states (default) |
+| `External` | Power flow computed from user-supplied boundary condition |
 
 ---
 
