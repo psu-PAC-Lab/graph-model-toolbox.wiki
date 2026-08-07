@@ -86,9 +86,6 @@ This section builds a fuel system based on the dual-tank architecture from:
 ### Defining Components
 
 ```matlab
-clearvars -except pathName
-close all; clc; tic
-
 HeatLoad    = gmt_HeatLoad("HeatLoad");
 CoolerLoad  = gmt_HeatLoad("CoolerLoad");
 MainTank    = gmt_Tank("MainTank");
@@ -99,7 +96,9 @@ TankSplit   = gmt_SplitJunction("TankSplit", 2, 1);
 
 ### Defining the Connection Structure
 
-Each row of `PrimaryObj`/`SecondaryObj` defines one port connection. The primary object's equation takes precedence at each merge point.
+System models are created by connecting component models together, which requires defining primary object, `PrimaryObj`, secondary object, `SecondaryObj`, and port arrays, `PortArray`. The primary object, `PrimaryObj`, secondary object, `SecondaryObj`arrays are concatenated together using a cell array denoted by `{}` to create an object array, `ObjectArray`, that is used to construct system model. The port array is used to define the connection point in each component model. 
+
+**Note: System equations are inherited from primary objects, e.g. in an edge connection the edge equation from the primary object is used in the system model.**
 
 ```matlab
 PrimaryObj = ...
@@ -122,20 +121,16 @@ PortArray = ...
 
 ### Combining into a System Model
 
+A system model is created by passing the `ObjectArray` and `PortArray` created above to the `gmt_Combine` method within the `gmt_Graph` class. The output of the expression must be assigned a variable name to the workspace, in this case the object is assigned to `FuelSystem`. The toolbox will connect the component models together then update the associated model data including edges, vertices, inputs, parameters, and ports. 
+
 ```matlab
 FuelSystem = gmt_Graph.gmt_Combine("FuelSystem", ObjectArray, PortArray);
-toc
 ```
-
-The toolbox merges all component graphs, renumbers edges and vertices globally, and removes shared boundary nodes.
-
 ### Matching Dependent Inputs
 
-Input dependencies are **not** resolved automatically. After combining, inspect the renamed inputs then define algebraic relationships:
+Input dependencies are **not** resolved automatically and require post processing by the user. A string array variable `InputMatching` defines the mapping between old and new variables. The relationships can be algebraic as well as variable replacement. The first column of string array is the old variable and the second column of string is the new variable or expression. The `gmt_InputCommon` method called from the system object `FuelSystem` to update the system model input variables. The output of this expression must be assigned to object name in the workspace, in this example the output is assigned to original system model object name `FuelSystem`. 
 
 ```matlab
-FuelSystem.gmt_ReportInput
-
 InputMatching = ...
     ["u2", "(u7+u9)";
      "u5", "(u7+u9)";
@@ -147,40 +142,27 @@ FuelSystem = FuelSystem.gmt_InputCommon(InputMatching)
 
 ### Reports and Initial Conditions
 
-```matlab
-FuelSystem.gmt_ReportFull
-FuelSystem.gmt_ReportInitCon
+Initial conditions can be added to component or system models after the object is instantiated to the workspace. In the `FuelSystem` object, there are 8 dynamic state variables that require initial conditions. All initial conditions must entered in a row vector form. Initial conditions are added by calling the `gmt_InitCon` method from the system model object `FuelSystem` then assigning the output to the same system object name `FuelSystem`.
 
+```matlab
 FuelSystem = FuelSystem.gmt_InitCon([300, 300, 300, 300, 6000, 300, 1500, 300])
 ```
 
-### Simulation and Linearization
+### Simulation
+
+Simulation files can generated after the object is instantiated to the workspace by calling the `gmt_BuildSim` method from the system object name `FuelSystem`. The output must be reassigned to the same system object name `FuelSystem` in the workspace. The input argument `pathName` is a string data type that defines the file path location for simulation files. 
 
 ```matlab
 FuelSystem = FuelSystem.gmt_BuildSim(pathName)
-
-FuelSystem.SystemEquations.Expression
-[As, Bs, Zs] = FuelSystem.gmt_ControlModel("NumSub", true)
 ```
 
----
+### Linearization
 
-## Summary
+Models can be linearized using a first order Taylor series approximation by calling the `gmt_ControlModel` method from the system object name `FuelSystem`. The function will return a symbolic expression for the A matrix, B vector, and affine Z vector. The Z vector represents that affine term about the linearization point. The option input argument `NumSub` will replace parameters variables with this numerical substitute. 
 
-| Task | Code |
-|------|------|
-| Create component | `Obj = gmt_Tank("Name")` |
-| Set initial conditions | `Obj = Obj.gmt_InitCon(x0)` |
-| Initial conditions at creation | `gmt_Tank("Name", "InitCon", x0)` |
-| Full report | `Obj.gmt_ReportFull` |
-| Plot graph | `Obj.gmt_PlotGraph` |
-| Generate simulation files | `Obj = Obj.gmt_BuildSim(pathName)` |
-| Linearize (symbolic) | `[A,B,Z] = Obj.gmt_ControlModel` |
-| Linearize (numerical) | `[A,B,Z] = Obj.gmt_ControlModel("NumSub", true)` |
-| View equations | `Obj.SystemEquations.Expression` |
-| View substituted equations | `Obj.SystemEquationsSubs.Expression` |
-| Combine components | `gmt_Graph.gmt_Combine("Name", ObjectArray, PortArray)` |
-| Match dependent inputs | `Obj = Obj.gmt_InputCommon(InputMatching)` |
+```matlab
+[As, Bs, Zs] = FuelSystem.gmt_ControlModel("NumSub", true)
+```
 
 ---
 

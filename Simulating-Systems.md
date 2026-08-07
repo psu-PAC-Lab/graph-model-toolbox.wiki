@@ -1,4 +1,8 @@
-## Step 1 — Set Initial Conditions
+Systems can be simulated from the command line using an ODE solver or in Simulink. GMT has built-in automation to generate the necessary files to quickly simulate a model from the command with minimal user defined information. Command line simulations offer improved computational performance over Simulink due to reduced computational overhead.  
+
+## Command Line Simulations
+
+### Step 1 — Set Initial Conditions
 
 Use `gmt_ReportInitCon` to see the state variables in order, then assign a value for each:
 
@@ -14,23 +18,31 @@ Initial conditions can also be set at construction time:
 model = gmt_model("model", "InitCon", [101325, 293.15]);
 ```
 
-## Step 2 — Generate Simulation Files
+### Step 2 Option A — Generate Simulation Files After Initiation
 
-`gmt_BuildSim` writes three files to the specified folder:
+Simulation files can be generated after initiation using the following command. The `gmt_BuildSim` method requires a single input argument that defines the file path to save simulation files. `gmt_BuildSim` writes three files to the specified folder. 
 
 ```matlab
 model = model.gmt_BuildSim("./generated/my_model");
 ```
 
+### Step 2 Option B — Generate Simulation Files During Initiation
+
+Alternatively, simulation files can be generated during initiation using the following command by passing the optional input argument `"BuildSim"` along with the file path to the constructor.
+
+```matlab
+model = gmt_Model("model", "InitCon", [101325, 293.15]), "BuildSim", "./generated/my_model");
+```
+
 | File | Description |
 |------|-------------|
-| `my_model_fun.m` | ODE function: `xdot = f(t, x, u)` |
-| `my_model_run.m` | Simulation script (calls the solver) |
-| `my_model.mat` | Saved graph object |
+| `sysFun_model.m` | ODE function: `xdot = f(t, x, u)` |
+| `sysFun_modelSimScript.m` | Simulation script (calls the solver) |
+| `sysObj_model.mat` | Saved graph model object |
 
-## Step 3 — Run the Simulation
+### Step 3 — Run the Simulation
 
-Open and run `my_model_run.m`, or call the ODE function directly with any MATLAB solver:
+Open `sysFun_modelSimScript.m` then define boundary conditions, disturbances, and inputs, or call the ODE function directly with any MATLAB solver:
 
 ```matlab
 u = @(t) [0.5];                          % input function (mass flow, kg/s)
@@ -43,13 +55,7 @@ plot(t, x)
 
 For stiff systems (common in thermal and hydraulic models), use `ode15s` or `ode23s` instead of `ode45`.
 
-## Building Simulation Files at Construction
-
-Pass `"BuildSim"` directly to the constructor to generate files immediately:
-
-```matlab
-model = gmt_Model("model", "InitCon", [101325, 293.15]), "BuildSim", "./generated/my_model");
-```
+## Simulink Simulations
 
 ## See Also
 [gmt_Graph](gmt_Graph) | [Model Interaction](Model-Interaction) | [Creating Systems](Creating-Systems)

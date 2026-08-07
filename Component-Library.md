@@ -10,15 +10,15 @@ Components can be used standalone or combined into system models via `gmt_Graph.
 |-----------|----------------------|-------------|
 | `gmt_Tank` | Thermal - Single Phase |Fluid Storage Tank|
 | `gmt_HeatLoad` | Thermal - Single Phase | Fluid Heat Load Junction |
+| `gmt_ColdPlate` | Thermal - Single Phase | Fluid Cold Plate Heat Exchanger |
 | `gmt_HeatExchanger` | Thermal - Single Phase | Single Wall Heat Exchanger|
 | `gmt_SplitJunction` | Thermal - Single Phase | Configurable Fluid Junction |
 | `gmt_DCMotor` | Electrical | DC Motor Thermal & Electrical |
 | `gmt_Inverter` | Electrical | Inverter Thermal & Electrical |
 | `gmt_Battery` | Electrical | Battery Thermal & Electrical W/ Built-In Configurations |
+| `gmt_ElectricalBus` | Electrical | Electrical Power Distribution Bus |
 
 > **Note:** The component library is under active development. Additional components will be added over time.
-
-
 
 ## See Also
 

@@ -1,6 +1,6 @@
 # gmt Toolbox
 
-A MATLAB framework for building, analyzing, and simulating physics-based dynamic system models using directed graphs. Vertices represent energy-storing elements; edges represent flows between them.
+A MATLAB toolbox for building, analyzing, and simulating physics-based dynamic system models using directed graphs. Vertices represent energy-storing elements; edges represent power flows between them.
 
 ---
 

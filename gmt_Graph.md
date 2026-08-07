@@ -9,7 +9,7 @@ obj = gmt_Graph(Name, EdgeMatrix, Edges, Vertices, Parameters, Inputs, Ports)
 obj = gmt_Graph(..., "InitCon", x0, "BuildSim", filepath, "SystemModel", true)
 ```
 
-`EdgeMatrix` is `Ne × 2` where each row is `[tailVertex, headVertex]`. Vertex index `0` is the conventional ground/reservoir node.
+`EdgeMatrix` is `Ne × 2` where each row is `[tailVertex, headVertex]`.
 
 ## Key Properties
 
