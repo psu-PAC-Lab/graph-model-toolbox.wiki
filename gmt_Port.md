@@ -1,6 +1,6 @@
 # gmt_Port
 
-Defines a connection point on a component graph model, used by `gmt_Graph.gmt_Combine` to specify how components are linked.
+Defines a connection point on a component graph model, used by `gmt_Graph.gmt_Combine` to specify how components are linked. A connection port has three elements, the port type, element number, and energy domain. The port type defines whether the connection is an edge or vertex connection, only common port types can be connected together. The element number defines the corresponding edge or vertex number. Lastly, the energy domain defines the type of energy being conserved at the connection port, only common energy domains can be connected together. 
 
 ## Constructor
 
@@ -13,8 +13,6 @@ P1 = gmt_Port("EdgeConnection",   2, "Hydraulic");  % connect via edge 2
 P2 = gmt_Port("VertexConnection", 1, "Thermal");    % connect via vertex 1
 ```
 
-`ElementNumber` is the 1-based edge or vertex index in the parent graph. Ports are passed into `gmt_Graph` at construction; the toolbox validates the indices and populates `Description` automatically.
-
 ## Key Properties
 
 | Property | Description |
@@ -23,7 +21,7 @@ P2 = gmt_Port("VertexConnection", 1, "Thermal");    % connect via vertex 1
 | `ElementNumber` | Edge or vertex index |
 | `EnergyDomain` | Physical domain of the connection |
 | `Description` | Auto-filled with the edge/vertex name after parent assignment |
-| `ParentName` | Parent graph name |
+| `ParentName` | Auto-filled with parent graph name |
 
 ## gmt_PortType Enumeration
 

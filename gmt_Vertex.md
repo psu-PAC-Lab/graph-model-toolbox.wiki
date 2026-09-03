@@ -1,6 +1,6 @@
 # gmt_Vertex
 
-Defines the state dynamics of a graph vertex via a capacitance equation. The toolbox parses this equation automatically to classify the vertex and extract state metadata.
+Defines the state dynamics of a graph vertex via a vertex equation. The class requires two input argument with two optional input arguments. The first input argument is name of the vertex expressed as a string data type. The second input argument is the vertex equation expressed as a string data type. The vertex equation defines if the vertex is dynamic by using the syntax `x_dot` or algebraic by using the syntax `x`. The remaining terms in the expression define the capacitance of the vertex and are automatically parsed from the expression. The first optional input argument defines it the vertex is external to the model in the case of sink and source vertices. The second optional input argument defines the units associated with the state variable , which in the dynamic case is the integration of the state derivative `x_dot` or in the algebraic case is directly the units of `x`. 
 
 ## Constructor
 
@@ -13,10 +13,9 @@ obj = gmt_Vertex(..., "External", true, "Units", "Pa")
 
 | Symbol | Meaning |
 |--------|---------|
-| `x_dot` | Derivative of a single dynamic state |
-| `x1_dot`, `x2_dot` | Derivatives for multi-state vertices (sequential from 1) |
-| `x`, `x1`, `x2` | State variables |
-| `u`, `u1`, `u2` | Input variables |
+| `x_dot` | Dynamic Vertex |
+| `x` | Algebraic Vertex |
+| `u1`, `u2` | Input variables |
 
 Single and indexed notation cannot be mixed in the same equation.
 

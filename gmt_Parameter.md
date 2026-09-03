@@ -1,6 +1,6 @@
 # gmt_Parameter
 
-Defines a named model parameter — scalar constant, expression, lookup table, or neural network.
+Defines a model parameter that is not a state variable, or control input. These parameters are typically sizing or physical properties within the model such as volumes, heat transfer coefficients, specific heat, etc. The class has three required inputs with two optional inputs. The first input is a description of the model parameter written as a string. The second input is the variable defined in the model. The variable defined in the model can be either an expression or scalar variable. The third input is the data associated with the variable. Scalar parameters enter the scalar value for model whereas lookup tables will enter data as a structure where each structure field corresponds to the lookup field variable names. The optimization option is used to make a variable an input into the ODE/DAE for optimization. The common option is used to make a variable common throughout a system model in the case of fluid properties or other physical properties that are shared within system model. 
 
 ## Constructor
 

@@ -1,5 +1,7 @@
 # gmt_Graph
 
+This is the core class of the toolbox with the main function of creating a graph-based model objects that later can be analyzed, and simulated. All component models and system models are derived from the `gmt_Class`. The class has 7 inputs arguments to create a graph-based model. The first input argument is a description of the model. The second input argument is the edge matrix, where each row corresponds to an edge in the model, the first column corresponds to the tail vertex number, and second column corresponds to the head vertex number. The third input argument is an array of edge objects that define each edge in the model, where each index corresponds to the edge number. The fourth input argument is an array of vertex objects that define each vertex in the model, where each index corresponds to the vertex number. The fifth input argument is an array of parameter objects that define each model parameter in the model. The sixth input argument is an array of input objects that define each input into the model. Lastly, the seventh input argument is an array of port objects that correspond to each port in the model.
+
 Core superclass that assembles a directed graph model and provides methods for analysis, simulation, and visualization. See [Core Concepts](Core-Concepts) for the underlying theory and [Tutorial](Tutorial) for worked examples.
 
 ## Constructor
@@ -29,7 +31,7 @@ obj = gmt_Graph(..., "InitCon", x0, "BuildSim", filepath, "SystemModel", true)
 
 ## Methods
 
-### Reporting
+### Model Reports
 | Method | Description |
 |--------|-------------|
 | `gmt_ReportGraph()` | Print vertex and edge tables |
@@ -46,33 +48,35 @@ obj = gmt_Graph(..., "InitCon", x0, "BuildSim", filepath, "SystemModel", true)
 | `gmt_InitCon(x0)` | Set initial conditions |
 | `gmt_BuildSim(filepath)` | Write ODE function, run script, and `.mat` file to disk |
 
-### Model Modification
-| Method | Description |
-|--------|-------------|
-| `gmt_ParamVals(N×2 string)` | Update scalar parameter values |
-| `gmt_ParamCommon(N×2 string)` | Replace parameters with shared expressions |
-| `gmt_ParamOpt(N×2 string)` | Set parameter optimization flags |
-| `gmt_InputCommon(N×2 string)` | Replace inputs with common expressions (required after `gmt_Combine` to define flow dependencies) |
-| `gmt_ModelUpdate()` | Rebuild all derived model data |
+### Model Parameter Modification
+| Method | Description | Input Column 1|  Input Column 2|
+|--------|--------------|--------------|--------------|
+| `gmt_ParamVals(N×2)` | Update scalar parameter values | Variable name as string | Value as numeric |
+| `gmt_ParamCommon(N×2)` | Replaces old model parameter variable with new variable| Old variable name as string | New variable name as string | 
+| `gmt_ParamOpt(N×2)` | Set parameter optimization flags | Variable name as string | Enable/disable optimization parameter as logical|
 
 ### Visualization
 | Method | Description |
 |--------|-------------|
 | `gmt_PlotGraph()` | Interactive plot. Pass `'SimplifyLabels', true` for dense graphs. |
 
-## Static Method — `gmt_Combine`
+### System Model Creation
 
-Combines component models into a system model.
-
-```matlab
-sys = gmt_Graph.gmt_Combine(Name, {PrimaryList, SecondaryList}, PortArray)
-```
+| Method | Description |
+|--------|-------------|
+| `gmt_Graph.gmt_Combine(Name, {PrimaryList, SecondaryList}, PortArray)` | Static method to combine component models into system models |
 
 Each row of `PrimaryList`/`SecondaryList` defines one port connection. `PortArray` is `N × 2` with port indices `[primary_port, secondary_port]`. The primary object's equation takes precedence at each merge point.
 
 > Input dependencies between components are **not** resolved automatically — use `gmt_InputCommon` after combining.
 
 See [Tutorial](Tutorial#part-2-multi-component-system-model) for a full example.
+
+### Input Commonization
+
+| Method | Description | Input Column 1|  Input Column 2|
+|--------|--------------|--------------|--------------|
+| `gmt_InputCommon(N×2 string)` | Replace inputs with common expressions (required after `gmt_Combine` to define flow dependencies) | Old input variable as string | New input variable as string, can be an expression of multiple inputs |
 
 ## See Also
 [gmt_Vertex](gmt_Vertex) | [gmt_Edge](gmt_Edge) | [gmt_Parameter](gmt_Parameter) | [gmt_Input](gmt_Input) | [gmt_Port](gmt_Port)

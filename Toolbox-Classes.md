@@ -4,12 +4,12 @@ Reference index for all classes in the gmt Toolbox.
 
 | Class | Role |
 |-------|------|
-| [gmt_Graph](gmt_Graph) | Assembles and manages the graph model. Superclass for all component models. |
+| [gmt_Graph](gmt_Graph) | Defines graph model structure. Superclass for all component models. |
 | [gmt_Vertex](gmt_Vertex) | Defines vertex state dynamics via a capacitance equation. |
-| [gmt_Edge](gmt_Edge) | Defines the flow equation for a directed edge. |
-| [gmt_Parameter](gmt_Parameter) | Defines a named model parameter — scalar, expression, lookup table, or neural network. |
-| [gmt_Input](gmt_Input) | Defines an external input variable and its metadata. |
-| [gmt_Port](gmt_Port) | Defines a connection point used when combining component models. |
+| [gmt_Edge](gmt_Edge) | Defines power flow equation for a directed edge. |
+| [gmt_Parameter](gmt_Parameter) | Defines model parameter and associated numerical data|
+| [gmt_Input](gmt_Input) | Defines model control input and associated metadata|
+| [gmt_Port](gmt_Port) | Defines port for connecting component models into system models. |
 
 ## Enumerations
 
